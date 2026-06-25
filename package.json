@@ -1,0 +1,22 @@
+{
+  "name": "mo-loi-master-connected",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Mở Lối master full-stack demo: UI + AI provider hub + Google Maps/Places + weather.",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js",
+    "test:health": "node scripts/test-health.js",
+    "test:all": "node scripts/test-all.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "helmet": "^8.0.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

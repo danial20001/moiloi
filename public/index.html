@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mở Lối — Backend Ready Demo</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div id="phone">
+
+<!-- ════ SPLASH ════ -->
+<div id="s-splash" class="screen on">
+  <div class="splash-inner">
+    <svg class="splash-logo" width="90" height="90" viewBox="0 0 44 44" fill="none">
+      <rect width="44" height="44" rx="14" fill="rgba(255,255,255,0.15)"/>
+      <circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.2"/>
+      <line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      <line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/>
+      <path d="M22,16 C18,11 15,6 17,2 C19,6 21,11 22,16Z" fill="white" opacity="0.8"/>
+      <path d="M22,16 C26,11 29,6 27,2 C25,6 23,11 22,16Z" fill="white" opacity="0.8"/>
+      <path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#8FBF7F"/>
+      <path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#8FBF7F"/>
+      <ellipse cx="22" cy="16.5" rx="3.5" ry="1.4" fill="#F0C96A"/>
+    </svg>
+    <div class="splash-name">Mở Lối</div>
+    <div class="splash-tag">AI PATHWAYS · VIETNAM</div>
+    <div class="splash-loader"></div>
+  </div>
+</div>
+
+<!-- ════ ONBOARDING ════ -->
+<div id="s-ob" class="screen">
+  <div class="sbar"><span>9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div></div>
+  <div class="ob-scroll">
+    <div class="ob-brand">
+      <svg class="lmark" width="44" height="44" viewBox="0 0 44 44" fill="none">
+        <rect width="44" height="44" rx="13" fill="#C8382A"/>
+        <circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.2"/>
+        <line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+        <path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/>
+        <path d="M22,16 C18,11 15,6 17,2 C19,6 21,11 22,16Z" fill="white" opacity="0.8"/>
+        <path d="M22,16 C26,11 29,6 27,2 C25,6 23,11 22,16Z" fill="white" opacity="0.8"/>
+        <path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#4A7A3A"/>
+        <path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#4A7A3A"/>
+        <ellipse cx="22" cy="16.5" rx="3.5" ry="1.4" fill="#F0C96A"/>
+      </svg>
+      <div><div class="ob-nm">Mở Lối</div><div class="ob-vt">MỞ LỐI · AI PATHWAYS</div><div class="ob-sb">Accessible Vietnamese Culture</div></div>
+    </div>
+
+    <div class="linh-intro">
+      <div class="li-top"><div class="li-dot" style="animation:pulse 2s infinite"></div><span class="li-who">LINH · AI GUIDE</span></div>
+      <p>Xin chào! I'm Linh, your personal guide to Vietnam. Tell me how you travel and I'll make every route safe, comfortable and beautiful for you.</p>
+    </div>
+
+    <div class="ob-q">I travel with</div>
+    <div class="ng" id="ng">
+      <div class="nc sel" data-k="mobility" onclick="toggleN(this)"><div class="nci"><i class="ti ti-wheelchair" aria-hidden="true"></i></div><div class="nc-n">Mobility / wheelchair</div><div class="nc-s">Steps, ramps, distances</div></div>
+      <div class="nc" data-k="elderly" onclick="toggleN(this)"><div class="nci"><i class="ti ti-walk" aria-hidden="true"></i></div><div class="nc-n">Elderly / low stamina</div><div class="nc-s">Rest breaks, slow pace</div></div>
+      <div class="nc" data-k="vision" onclick="toggleN(this)"><div class="nci"><i class="ti ti-eye-off" aria-hidden="true"></i></div><div class="nc-n">Visual impairment</div><div class="nc-s">Voice guide, large text</div></div>
+      <div class="nc" data-k="hearing" onclick="toggleN(this)"><div class="nci"><i class="ti ti-ear-off" aria-hidden="true"></i></div><div class="nc-n">Hearing impairment</div><div class="nc-s">Captions, visual alerts</div></div>
+      <div class="nc" data-k="cognitive" onclick="toggleN(this)"><div class="nci"><i class="ti ti-brain" aria-hidden="true"></i></div><div class="nc-n">Cognitive / memory</div><div class="nc-s">Simple mode, step guide</div></div>
+      <div class="nc" data-k="diabetes" onclick="toggleN(this)"><div class="nci"><i class="ti ti-droplet" aria-hidden="true"></i></div><div class="nc-n">Diabetes / chronic</div><div class="nc-s">Food timing, pharmacy</div></div>
+      <div class="nc" data-k="anxiety" onclick="toggleN(this)"><div class="nci"><i class="ti ti-leaf" aria-hidden="true"></i></div><div class="nc-n">Anxiety / sensory</div><div class="nc-s">Quiet zones, calm routes</div></div>
+      <div class="nc" data-k="speech" onclick="toggleN(this)"><div class="nci"><i class="ti ti-message-circle" aria-hidden="true"></i></div><div class="nc-n">Communication</div><div class="nc-s">Phrase cards, food cards</div></div>
+    </div>
+    <button class="btn-red" onclick="goHome()"><i class="ti ti-arrow-right" aria-hidden="true"></i> Build my profile with Linh</button>
+    <div class="ob-skip" onclick="goHome()">Skip — <span>browse without profile</span></div>
+  </div>
+</div>
+
+<!-- ════ HOME ════ -->
+<div id="s-home" class="screen">
+  <div class="sbar" style="background:var(--ink);color:rgba(253,248,242,.6)"><span style="font-weight:700">9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div></div>
+  <div class="h-hero">
+    <div class="h-top">
+      <div class="h-brand">
+        <svg width="30" height="30" viewBox="0 0 44 44" fill="none">
+          <rect width="44" height="44" rx="13" fill="rgba(255,255,255,.12)"/>
+          <circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.2"/>
+          <line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/>
+          <path d="M22,16 C18,11 15,6 17,2 C19,6 21,11 22,16Z" fill="white" opacity="0.8"/>
+          <path d="M22,16 C26,11 29,6 27,2 C25,6 23,11 22,16Z" fill="white" opacity="0.8"/>
+          <path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#8FBF7F" opacity="0.9"/>
+          <path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#8FBF7F" opacity="0.9"/>
+          <ellipse cx="22" cy="16.5" rx="3" ry="1.2" fill="#F0C96A"/>
+        </svg>
+        <div><div class="h-bn">Mở Lối</div><div class="h-bs">AI PATHWAYS · VIETNAM</div></div>
+      </div>
+      <div class="av" onclick="show('s-needs')">D</div>
+    </div>
+    <div class="linh-home">
+      <div class="lh-top"><div class="lh-pulse" style="animation:pulse 2s infinite"></div><span class="lh-who">LINH · 9:41 AM</span></div>
+      <div class="lh-msg" id="linh-msg">Good morning! It's 34°C in Hanoi — I've picked shaded routes for you. Hoàn Kiếm Lake is quietest before 9 AM. Ready to explore?</div>
+    </div>
+
+    <div class="demo-api-row" aria-label="Live API demo status">
+      <span><i class="ti ti-cloud"></i> Weather live</span>
+      <span><i class="ti ti-route"></i> Maps route</span>
+      <span><i class="ti ti-users"></i> Crowd aware</span>
+    </div>
+    <div class="p-chips-wrap"><div class="p-chips" id="p-chips"></div></div>
+  </div>
+  <div style="background:var(--bg);flex:1;overflow-y:auto">
+    <div class="calm-bar">
+      <div class="calm-l"><i class="ti ti-moon" aria-hidden="true"></i>Quiet hours — low-crowd routes first</div>
+      <div class="calm-pill">Best: 7–9 AM</div>
+    </div>
+    <div class="sec"><span class="sec-t">For your profile</span><span class="sec-l" onclick="show('s-explore')">See all</span></div>
+    <div class="fscroll">
+      <div class="fc" onclick="showD('hoan-kiem')">
+        <div class="fc-img fc-img-photo" style="background-image:url('https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?w=400&q=80&fit=crop')"><div class="fc-img-fade"></div><span class="fc-img-em">🪷</span>
+          <span class="ef ef-e">Low effort</span>
+          <div class="score-badge"><div class="score-n">96</div><div class="score-l">safe</div></div>
+        </div>
+        <div class="fc-b">
+          <div class="fc-n">Hoàn Kiếm Lake</div>
+          <div class="energy-row"><span class="energy-label">ENERGY</span><div class="energy-bar"><div class="energy-fill e-low" style="width:20%"></div></div></div>
+          <div class="fc-tags"><span class="fc-tag">Ramps</span><span class="fc-tag">6 WCs</span><span class="fc-tag">Shade</span></div>
+        </div>
+      </div>
+      <div class="fc" onclick="showD('van-mieu')">
+        <div class="fc-img fc-img-photo" style="background-image:url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=400&q=80&fit=crop')"><div class="fc-img-fade"></div><span class="fc-img-em">⛩️</span>
+          <span class="ef ef-e">Low effort</span>
+          <div class="score-badge"><div class="score-n">98</div><div class="score-l">safe</div></div>
+        </div>
+        <div class="fc-b">
+          <div class="fc-n">Temple of Literature</div>
+          <div class="energy-row"><span class="energy-label">ENERGY</span><div class="energy-bar"><div class="energy-fill e-low" style="width:15%"></div></div></div>
+          <div class="fc-tags"><span class="fc-tag">Flat</span><span class="fc-tag">Ancient shade</span></div>
+        </div>
+      </div>
+      <div class="fc" onclick="showD('hoi-an')">
+        <div class="fc-img fc-img-photo" style="background-image:url('https://images.unsplash.com/photo-1557800636-894a64c1696f?w=400&q=80&fit=crop')"><div class="fc-img-fade"></div><span class="fc-img-em">🏮</span>
+          <span class="ef ef-m">Moderate</span>
+          <div class="score-badge"><div class="score-n">78</div><div class="score-l">safe</div></div>
+        </div>
+        <div class="fc-b">
+          <div class="fc-n">Hội An Old Town</div>
+          <div class="energy-row"><span class="energy-label">ENERGY</span><div class="energy-bar"><div class="energy-fill e-mod" style="width:50%"></div></div></div>
+          <div class="fc-tags"><span class="fc-tag">Evening</span><span class="fc-tag">Lanterns</span></div>
+        </div>
+      </div>
+      <div class="fc">
+        <div class="fc-img fc-img-photo" style="background-image:url('https://images.unsplash.com/photo-1528360983277-13d401cdc186?w=400&q=80&fit=crop')"><div class="fc-img-fade"></div><span class="fc-img-em">🚣</span>
+          <span class="ef ef-e">Low effort</span>
+          <div class="score-badge"><div class="score-n">99</div><div class="score-l">safe</div></div>
+        </div>
+        <div class="fc-b">
+          <div class="fc-n">Tràng An</div>
+          <div class="energy-row"><span class="energy-label">ENERGY</span><div class="energy-bar"><div class="energy-fill e-low" style="width:8%"></div></div></div>
+          <div class="fc-tags"><span class="fc-tag">Boat only</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="sec" style="padding-top:20px"><span class="sec-t">Quick tools</span></div>
+    <div class="qg">
+      <div class="qt" onclick="show('s-voice')"><div class="qt-i qi-r"><i class="ti ti-robot" aria-hidden="true"></i></div><div class="qt-n">Ask Linh ↗</div><div class="qt-s">AI route builder</div></div>
+      <div class="qt" onclick="show('s-voice')"><div class="qt-i qi-p"><i class="ti ti-microphone" aria-hidden="true"></i></div><div class="qt-n">Voice guide</div><div class="qt-s">Audio cultural tour</div></div>
+      <div class="qt" onclick="show('s-explore')"><div class="qt-i qi-a"><i class="ti ti-first-aid-kit" aria-hidden="true"></i></div><div class="qt-n">Medical map</div><div class="qt-s">Clinics near you</div></div>
+      <div class="qt" onclick="show('s-voice')"><div class="qt-i qi-b"><i class="ti ti-id-badge" aria-hidden="true"></i></div><div class="qt-n">Phrase cards</div><div class="qt-s">Communicate locally</div></div>
+    </div>
+    <div style="height:16px"></div>
+  </div>
+  <div class="nav">
+    <button class="nb on" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb" onclick="show('s-explore')"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb" onclick="show('s-voice')"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb" onclick="show('s-needs')"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+<!-- ════ EXPLORE ════ -->
+<div id="s-explore" class="screen">
+  <div class="sbar" style="background:var(--ink);color:rgba(253,248,242,.6)"><span style="font-weight:700">9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div></div>
+  <div class="e-hdr">
+    <div class="e-brand-row">
+      <svg width="24" height="24" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#C8382A"/><circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.5"/><line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/><path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#4A7A3A"/><path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#4A7A3A"/><ellipse cx="22" cy="16.5" rx="3" ry="1.2" fill="#F0C96A"/></svg>
+      <div class="e-title">Explore</div>
+    </div>
+    <div class="sr"><input id="dest-search" type="text" placeholder="Search any place in Vietnam…" onkeydown="if(event.key==='Enter')searchDestinations()"/><button class="srb" onclick="searchDestinations()"><i class="ti ti-search" aria-hidden="true"></i></button></div>
+    <div class="search-help"><i class="ti ti-sparkles"></i> Search live with Google Places — malls, museums, cafés, landmarks, anywhere in Vietnam.</div>
+    <div class="origin-box" aria-label="Starting location selector">
+      <div class="origin-head">
+        <span>Starting from</span>
+        <strong id="origin-label">Old Quarter</strong>
+      </div>
+      <div class="origin-pills">
+        <button type="button" class="origin-pill on" data-origin="old-quarter" onclick="setOrigin('old-quarter')"><i class="ti ti-building-store"></i>Old Quarter</button>
+        <button type="button" class="origin-pill" data-origin="ptit" onclick="setOrigin('ptit')"><i class="ti ti-school"></i>PTIT</button>
+        <button type="button" class="origin-pill" data-origin="hotel" onclick="setOrigin('hotel')"><i class="ti ti-bed"></i>Hotel</button>
+        <button type="button" class="origin-pill" data-origin="current" onclick="useCurrentLocation()"><i class="ti ti-current-location"></i>My location</button>
+      </div>
+      <div class="origin-search">
+        <input id="origin-search" type="text" placeholder="Or type hotel / landmark…" onkeydown="if(event.key==='Enter')searchOrigin()"/>
+        <button type="button" onclick="searchOrigin()"><i class="ti ti-map-pin-search"></i></button>
+      </div>
+    </div>
+  </div>
+  <div class="fr">
+    <div class="fch on" onclick="this.classList.toggle('on')">All</div>
+    <div class="fch" onclick="this.classList.toggle('on')"><i class="ti ti-wheelchair"></i> Wheelchair</div>
+    <div class="fch" onclick="this.classList.toggle('on')"><i class="ti ti-elevator"></i> Lift</div>
+    <div class="fch" onclick="this.classList.toggle('on')"><i class="ti ti-first-aid-kit"></i> Medical</div>
+    <div class="fch" onclick="this.classList.toggle('on')"><i class="ti ti-moon"></i> Quiet</div>
+    <div class="fch" onclick="this.classList.toggle('on')"><i class="ti ti-trees"></i> Shade</div>
+  </div>
+  <div class="elist" id="explore-list"></div>
+  <div class="nav">
+    <button class="nb" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb on"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb" onclick="show('s-voice')"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb" onclick="show('s-needs')"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+<!-- ════ DETAIL ════ -->
+<div id="s-det" class="screen">
+  <div class="sbar" style="position:absolute;width:100%;z-index:10;background:transparent"><span style="color:rgba(255,255,255,.8);font-weight:700">9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px;color:rgba(255,255,255,.6)"></i><i class="ti ti-battery-2" style="font-size:13px;color:rgba(255,255,255,.6)"></i></div></div>
+  <div class="d-hero" id="d-hero">
+    <button class="d-back" onclick="backToExplore()" aria-label="Back"><i class="ti ti-arrow-left" aria-hidden="true"></i></button>
+    <button class="d-sav" aria-label="Save to favourites"><i class="ti ti-heart" aria-hidden="true"></i></button>
+    <div class="d-em" id="d-em">🪷</div>
+    <div><div class="d-bdg" id="d-bdg">Low effort</div><div class="d-title" id="d-title">Hoàn Kiếm Lake</div><div class="d-loc" id="d-loc">Hoàn Kiếm District, Hanoi</div></div>
+  </div>
+  <div class="d-body">
+    <div class="score-hero">
+      <div class="score-ring"><div class="score-big" id="d-score">96</div><div class="score-max">/100</div></div>
+      <div><div class="score-title" id="d-score-title">Excellent for your profile</div><div class="score-sub" id="d-score-sub">Step-free · Shade throughout · Medical 2.1 km</div></div>
+    </div>
+    <div class="btime"><i class="ti ti-clock" aria-hidden="true"></i><div class="btime-text" id="d-btime">Best visited <strong>7–9 AM</strong> — quietest and coolest for wheelchair users</div></div>
+    <div class="ig2">
+      <div class="it"><div class="it-ic" style="background:var(--sage-l);color:var(--sage)"><i class="ti ti-walk" aria-hidden="true"></i></div><div><div class="it-l">Walking</div><div class="it-v" id="d-walk">1.2 km loop</div></div></div>
+      <div class="it"><div class="it-ic" style="background:#EBF1FD;color:#1A4FA0"><i class="ti ti-clock" aria-hidden="true"></i></div><div><div class="it-l">Time</div><div class="it-v" id="d-time">60–90 min</div></div></div>
+      <div class="it"><div class="it-ic" style="background:var(--gold-l);color:var(--gold)"><i class="ti ti-temperature" aria-hidden="true"></i></div><div><div class="it-l">Heat</div><div class="it-v" id="d-heat">34°C · High UV</div></div></div>
+      <div class="it"><div class="it-ic" style="background:var(--red-l);color:var(--red)"><i class="ti ti-stairs-up" aria-hidden="true"></i></div><div><div class="it-l">Steps</div><div class="it-v" id="d-stairs">None on main</div></div></div>
+    </div>
+    <div class="abox"><i class="ti ti-bulb" aria-hidden="true"></i><span id="d-alert">Shade at north pavilion and café row. Bring water.</span></div>
+    <div class="bt"><i class="ti ti-wheelchair" aria-hidden="true"></i>Accessibility checklist</div>
+    <div class="al" id="d-al"></div>
+    <button class="btn-ink" id="d-rb" onclick="show('s-route')"><i class="ti ti-route" aria-hidden="true"></i>Build route with Linh ↗</button>
+    <button class="btn-out" onclick="show('s-voice')"><i class="ti ti-microphone" aria-hidden="true"></i>Start audio guide</button>
+    <div style="height:8px"></div>
+  </div>
+  <div class="nav">
+    <button class="nb" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb on"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb" onclick="show('s-voice')"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb" onclick="show('s-needs')"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+<!-- ════ LINH ════ -->
+<div id="s-voice" class="screen">
+  <div class="sbar" style="background:var(--ink);color:rgba(253,248,242,.5)"><span style="font-weight:700">9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div></div>
+  <div class="v-hdr">
+    <div class="v-brand-row">
+      <svg width="24" height="24" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#C8382A"/><circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.5"/><line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/><path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#4A7A3A"/><path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#4A7A3A"/><ellipse cx="22" cy="16.5" rx="3" ry="1.2" fill="#F0C96A"/></svg>
+      <div class="v-title">Linh</div>
+    </div>
+    <div class="v-sub">AI guide · voice · phrases · routes</div>
+  </div>
+  <div class="v-body">
+    <div class="linh-chat">
+      <div class="lc2-top"><div class="lc2-av">L</div><span class="lc2-name">LINH</span></div>
+      <p>Xin chào! I can build accessible routes, describe places for visually impaired travellers, translate for locals, and keep you safe. What would you like?</p>
+    </div>
+    <div class="v-ring-area">
+      <div class="v-ring" id="vr" onclick="toggleV()"><i class="ti ti-microphone" id="vr-i" aria-hidden="true"></i></div>
+      <div class="v-t" id="vr-t">Tap to speak to Linh</div>
+      <div class="v-d" id="vr-d">Ask for a route, describe a sign, or get help in Vietnamese</div>
+    </div>
+    <div class="ph-label">Emergency phrase cards</div>
+    <div class="pg">
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: I use a wheelchair, please help me find a ramp.')">🦽 I need a ramp</div>
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: I am diabetic and need sugar urgently.')">🍬 I need sugar</div>
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: Where is the accessible toilet?')">🚻 Accessible WC</div>
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: Please call an ambulance immediately.')">🚑 Call ambulance</div>
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: I cannot hear you, please write it down.')">✏️ Write it down</div>
+      <div class="pb" onclick="sendPrompt('Translate to Vietnamese with pronunciation guide: I am lost, please help me find my hotel.')">📍 I am lost</div>
+    </div>
+    <button class="btn-gold" onclick="show('s-route')"><i class="ti ti-route" aria-hidden="true"></i>Build my route with Linh ↗</button>
+  </div>
+  <div class="nav-dark">
+    <button class="nb-d" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb-d" onclick="show('s-explore')"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb-d on"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb-d" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb-d" onclick="show('s-needs')"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+<!-- ════ MY NEEDS ════ -->
+<div id="s-needs" class="screen">
+  <div class="sbar" style="background:var(--ink);color:rgba(253,248,242,.6)"><span style="font-weight:700">9:41</span><div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div></div>
+  <div class="n-hdr">
+    <div class="n-brand-row">
+      <svg width="22" height="22" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#C8382A"/><circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.5"/><line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/><path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#4A7A3A"/><path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#4A7A3A"/><ellipse cx="22" cy="16.5" rx="3" ry="1.2" fill="#F0C96A"/></svg>
+      <div class="n-title">My profile</div>
+    </div>
+    <div class="n-sub">Shapes every route, score and alert Linh gives you</div>
+  </div>
+  <div class="n-body">
+    <div class="ng-t">Mobility</div>
+    <div class="tr"><div class="tl"><i class="ti ti-wheelchair" aria-hidden="true"></i><div><div class="tl-n">Wheelchair user</div><div class="tl-s">Step-free routes only</div></div></div><button class="tog on" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-walk" aria-hidden="true"></i><div><div class="tl-n">Walking aid or cane</div><div class="tl-s">Smooth surfaces preferred</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-stairs-up" aria-hidden="true"></i><div><div class="tl-n">Cannot climb stairs</div><div class="tl-s">Always show lifts and ramps</div></div></div><button class="tog on" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="ng-t">Health</div>
+    <div class="tr"><div class="tl"><i class="ti ti-heart-rate-monitor" aria-hidden="true"></i><div><div class="tl-n">Heart condition</div><div class="tl-s">Flag heat and exertion risks</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-droplet" aria-hidden="true"></i><div><div class="tl-n">Diabetes</div><div class="tl-s">Food timing and pharmacy alerts</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-heartbeat" aria-hidden="true"></i><div><div class="tl-n">Stroke / neurological</div><div class="tl-s">Balance, fatigue, caregiver mode</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="ng-t">Senses & cognition</div>
+    <div class="tr"><div class="tl"><i class="ti ti-eye-off" aria-hidden="true"></i><div><div class="tl-n">Low or no vision</div><div class="tl-s">Linh audio guide always on</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-ear-off" aria-hidden="true"></i><div><div class="tl-n">Hearing loss</div><div class="tl-s">Visual-only alerts and captions</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="tr"><div class="tl"><i class="ti ti-leaf" aria-hidden="true"></i><div><div class="tl-n">Anxiety / sensory overload</div><div class="tl-s">Quiet zones, low-crowd timing</div></div></div><button class="tog on" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div class="ng-t">Caregiver</div>
+    <div class="tr"><div class="tl"><i class="ti ti-users" aria-hidden="true"></i><div><div class="tl-n">Travelling as caregiver</div><div class="tl-s">Dual route planning mode</div></div></div><button class="tog" onclick="this.classList.toggle('on')" aria-label="Toggle"></button></div>
+    <div style="height:14px"></div>
+    <button class="btn-red" onclick="sendPrompt('Based on my profile — wheelchair user, anxiety, cannot climb stairs — find the 3 safest most beautiful cultural sites in Vietnam with full accessibility details.')"><i class="ti ti-search" aria-hidden="true"></i>Ask Linh to match sites ↗</button>
+    <div style="height:16px"></div>
+  </div>
+  <div class="nav">
+    <button class="nb" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb" onclick="show('s-explore')"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb" onclick="show('s-voice')"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb on"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+
+<!-- ════ VISION / SCAN ════ -->
+<div id="s-vision" class="screen">
+  <div class="sbar vis-sbar">
+    <span style="font-weight:700">9:41</span>
+    <div class="sbar-r"><i class="ti ti-wifi" style="font-size:13px"></i><i class="ti ti-battery-2" style="font-size:13px"></i></div>
+  </div>
+
+  <div class="vis-finder" id="vis-finder">
+    <video id="vis-video" autoplay playsinline muted></video>
+    <div class="vis-feed" id="vis-feed"></div>
+    <input id="vis-photo-input" type="file" accept="image/*" onchange="visLoadVisionPhoto(event)" hidden>
+
+    <div class="vis-top-bar simple">
+      <div class="vis-title-row">
+        <svg width="22" height="22" viewBox="0 0 44 44" fill="none"><rect width="44" height="44" rx="13" fill="#B5402F"/><circle cx="22" cy="22" r="13" fill="none" stroke="white" stroke-width="2.5"/><line x1="22" y1="9" x2="22" y2="31" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="13.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><line x1="22" y1="31" x2="30.5" y2="21" stroke="white" stroke-width="2.5" stroke-linecap="round"/><path d="M22,16 C19,8 19,3 22,1 C25,3 25,8 22,16Z" fill="white"/><path d="M22,16 C16,14 11,12 11,8 C15,11 19,13 22,16Z" fill="#4A7A3A"/><path d="M22,16 C28,14 33,12 33,8 C29,11 25,13 22,16Z" fill="#4A7A3A"/><ellipse cx="22" cy="16.5" rx="3" ry="1.2" fill="#F0C96A"/></svg>
+        <div>
+          <div class="vis-title">Vision</div>
+          <div class="vis-sub">Camera help for access</div>
+        </div>
+        <div class="vis-status-pill" id="vis-status-pill" onclick="visStartCamera()" title="Tap to enable camera">
+          <div class="vis-status-dot" id="vis-status-dot"></div>
+          <span id="vis-status-text">Camera live</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="vis-frame-simple" aria-hidden="true"></div>
+
+    <div class="vis-result" id="vis-result">
+      <div class="vis-result-top">
+        <div class="vis-result-icon" id="vis-result-icon"><i class="ti ti-stairs-up"></i></div>
+        <div>
+          <div class="vis-result-label" id="vis-result-label">Possible stairs detected</div>
+          <div class="vis-result-conf" id="vis-result-conf">Demo scan result</div>
+        </div>
+      </div>
+      <div class="vis-result-desc" id="vis-result-desc">This entrance may need a step-free alternative. Ask staff or let Linh suggest a safer approach.</div>
+      <div class="vis-result-actions">
+        <button class="vis-act-btn vis-act-linh" onclick="visAskLinh()"><i class="ti ti-robot"></i> Ask Linh</button>
+        <button class="vis-act-btn vis-act-save" onclick="visReset()"><i class="ti ti-refresh"></i> Scan again</button>
+      </div>
+    </div>
+
+    <div class="vis-idle" id="vis-idle">
+      <div class="vis-idle-hint" id="vis-idle-hint">Tap the shutter to scan the current view.</div>
+    </div>
+
+    <div class="vis-mode-strip" id="vis-mode-strip">
+      <button class="vis-mode-pill on" data-mode="access" onclick="visSetMode('access', this)">Access</button>
+      <button class="vis-mode-pill" data-mode="translate" onclick="visSetMode('translate', this)">Translate</button>
+      <button class="vis-mode-pill" data-mode="menu" onclick="visSetMode('menu', this)">Menu</button>
+    </div>
+
+    <div class="vis-controls simple">
+      <button class="vis-aux-btn" onclick="visReset()" aria-label="Reset scan"><i class="ti ti-refresh"></i></button>
+      <button class="vis-shutter" id="vis-shutter" onclick="visScan()" aria-label="Scan current view">
+        <div class="vis-shutter-inner"><i class="ti ti-camera" id="vis-shutter-icon"></i></div>
+      </button>
+      <button class="vis-aux-btn" onclick="visPickImage()" aria-label="Add picture"><i class="ti ti-photo-plus"></i></button>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button class="nb" onclick="show('s-home')"><i class="ti ti-home" aria-hidden="true"></i>Home</button>
+    <button class="nb" onclick="show('s-explore')"><i class="ti ti-map-2" aria-hidden="true"></i>Explore</button>
+    <button class="nb" onclick="show('s-voice')"><i class="ti ti-robot" aria-hidden="true"></i>Linh</button>
+    <button class="nb on" onclick="show('s-vision')"><i class="ti ti-eye" aria-hidden="true"></i>Vision</button>
+    <button class="nb" onclick="show('s-needs')"><i class="ti ti-adjustments" aria-hidden="true"></i>My needs</button>
+  </div>
+</div>
+
+<!-- ════ ROUTE / ITINERARY ════ -->
+<div id="s-route" class="screen">
+
+  <!-- Hero map band -->
+  <div class="rt-hero">
+    <button class="rt-back" onclick="show('s-voice')" aria-label="Back"><i class="ti ti-arrow-left"></i></button>
+    <button class="rt-share" aria-label="Share route"><i class="ti ti-share"></i></button>
+
+    <!-- Decorative map SVG -->
+    <svg class="rt-map-art" viewBox="0 0 393 170" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- Road network -->
+      <path d="M0 120 Q60 108 110 115 Q160 122 200 100 Q240 78 290 90 Q340 102 393 88" stroke="rgba(255,255,255,.13)" stroke-width="14" stroke-linecap="round"/>
+      <path d="M0 120 Q60 108 110 115 Q160 122 200 100 Q240 78 290 90 Q340 102 393 88" stroke="rgba(255,255,255,.22)" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 10"/>
+      <path d="M30 0 Q50 40 80 70 Q110 100 110 115" stroke="rgba(255,255,255,.1)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M200 100 Q205 130 210 170" stroke="rgba(255,255,255,.1)" stroke-width="10" stroke-linecap="round"/>
+      <path d="M290 90 Q295 50 310 20" stroke="rgba(255,255,255,.1)" stroke-width="8" stroke-linecap="round"/>
+      <!-- Route highlight line -->
+      <path d="M48 115 Q120 105 200 100 Q255 96 290 90" stroke="#F0C96A" stroke-width="3.5" stroke-linecap="round" stroke-dasharray="6 5"/>
+      <!-- Stop dots -->
+      <circle cx="48" cy="115" r="8" fill="#B5402F" stroke="white" stroke-width="2.5"/>
+      <circle cx="200" cy="100" r="8" fill="#B5402F" stroke="white" stroke-width="2.5"/>
+      <circle cx="290" cy="90" r="8" fill="#B5402F" stroke="white" stroke-width="2.5"/>
+      <!-- Walk slowly badge -->
+      <rect x="115" y="78" width="76" height="22" rx="11" fill="rgba(26,22,17,.72)" stroke="rgba(240,201,106,.5)" stroke-width="1"/>
+      <text x="128" y="93" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#F0C96A">🦽 Walk slowly</text>
+      <!-- Hospital badge -->
+      <rect x="218" y="65" width="68" height="22" rx="11" fill="rgba(26,22,17,.72)" stroke="rgba(143,191,127,.5)" stroke-width="1"/>
+      <text x="228" y="80" font-family="-apple-system,sans-serif" font-size="10" font-weight="700" fill="#8FBF7F">🏥 0.4 km</text>
+    </svg>
+
+    <!-- Route title block -->
+    <div class="rt-title-block">
+      <div class="rt-linh-row">
+        <div class="rt-linh-dot"></div>
+        <span class="rt-linh-label">LINH BUILT THIS FOR YOU</span>
+      </div>
+      <div class="rt-name">Morning Cultural Loop</div>
+      <div class="rt-loc">Hoàn Kiếm · Ba Đình · Hanoi</div>
+    </div>
+
+    <!-- Stats strip -->
+    <div class="rt-stats">
+      <div class="rt-stat"><i class="ti ti-clock"></i><span>2 h 20 m</span></div>
+      <div class="rt-stat-div"></div>
+      <div class="rt-stat"><i class="ti ti-shoe"></i><span>2.1 km</span></div>
+      <div class="rt-stat-div"></div>
+      <div class="rt-stat"><i class="ti ti-sun-low"></i><span>Best 7–9 AM</span></div>
+      <div class="rt-stat-div"></div>
+      <div class="rt-stat rt-stat-score"><span class="rt-score-num">94</span><span class="rt-score-lbl">safe</span></div>
+    </div>
+  </div>
+
+  <!-- Linh personalisation note -->
+  <div class="rt-body">
+    <div class="rt-linh-note">
+      <div class="rt-ln-avatar">L</div>
+      <div class="rt-ln-text">I planned this around your wheelchair and anxiety profile. Every stop is step-free, shaded breaks every 15 min, and the nearest hospital is marked throughout. Pace is gentle — no rushing.</div>
+    </div>
+
+    <!-- Accessibility quick tags -->
+    <div class="rt-access-chips">
+      <span class="rt-chip rt-chip-ok"><i class="ti ti-wheelchair"></i>Fully step-free</span>
+      <span class="rt-chip rt-chip-ok"><i class="ti ti-trees"></i>Shaded path</span>
+      <span class="rt-chip rt-chip-warn"><i class="ti ti-temperature"></i>34°C · Carry water</span>
+      <span class="rt-chip rt-chip-ok"><i class="ti ti-first-aid-kit"></i>Hospital 0.4 km</span>
+    </div>
+
+    <!-- Timeline -->
+    <div class="rt-timeline-label">Your itinerary</div>
+    <div class="rt-timeline">
+
+      <!-- Stop 1 -->
+      <div class="rt-stop">
+        <div class="rt-stop-left">
+          <div class="rt-dot rt-dot-start"></div>
+          <div class="rt-line"></div>
+        </div>
+        <div class="rt-stop-card">
+          <div class="rt-stop-time">7:00 AM · Start here</div>
+          <div class="rt-stop-img" style="background-image:url('https://images.unsplash.com/photo-1509030450996-dd1a26dda07a?w=600&q=80&fit=crop')"></div>
+          <div class="rt-stop-content">
+            <div class="rt-stop-name">Hoàn Kiếm Lake — North Gate</div>
+            <div class="rt-stop-sub">Accessible entrance · Flat paving · WC 80m</div>
+            <div class="rt-stop-tags">
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-wheelchair"></i>Ramp entry</span>
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-trees"></i>Full shade</span>
+              <span class="rt-stag"><i class="ti ti-clock"></i>45 min</span>
+            </div>
+            <div class="rt-stop-linh-tip"><i class="ti ti-info-circle"></i>Quietest before 8 AM. The lake loop is fully flat and paved — ideal for your chair.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Walk segment -->
+      <div class="rt-walk">
+        <div class="rt-stop-left">
+          <div class="rt-line rt-line-walk"></div>
+        </div>
+        <div class="rt-walk-pill">
+          <i class="ti ti-wheelchair"></i>
+          <span>8 min · Flat · Paved · <strong>Walk slowly</strong></span>
+          <span class="rt-walk-alert"><i class="ti ti-alert-triangle"></i>Uneven kerb at Đinh Tiên Hoàng crossing — use dropped kerb 20m right</span>
+        </div>
+      </div>
+
+      <!-- Stop 2 -->
+      <div class="rt-stop">
+        <div class="rt-stop-left">
+          <div class="rt-dot"></div>
+          <div class="rt-line"></div>
+        </div>
+        <div class="rt-stop-card">
+          <div class="rt-stop-time">7:53 AM · Rest break</div>
+          <div class="rt-stop-content">
+            <div class="rt-stop-name">Cà Phê Trứng — Shaded Café</div>
+            <div class="rt-stop-sub">Rest 15 min · Egg coffee · AC inside</div>
+            <div class="rt-stop-tags">
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-armchair"></i>Seating</span>
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-snowflake"></i>Air-con</span>
+              <span class="rt-stag"><i class="ti ti-clock"></i>15 min</span>
+            </div>
+            <div class="rt-stop-linh-tip"><i class="ti ti-droplet"></i>Diabetes flag on: food stops scheduled every 90 min. This café has low-sugar options.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Walk segment 2 -->
+      <div class="rt-walk">
+        <div class="rt-stop-left">
+          <div class="rt-line rt-line-walk"></div>
+        </div>
+        <div class="rt-walk-pill">
+          <i class="ti ti-wheelchair"></i>
+          <span>12 min · Slight incline on Phan Đình Phùng · <strong>Take left pavement</strong></span>
+        </div>
+      </div>
+
+      <!-- Stop 3 -->
+      <div class="rt-stop">
+        <div class="rt-stop-left">
+          <div class="rt-dot rt-dot-major"></div>
+          <div class="rt-line"></div>
+        </div>
+        <div class="rt-stop-card">
+          <div class="rt-stop-time">8:20 AM · Main attraction</div>
+          <div class="rt-stop-img" style="background-image:url('https://images.unsplash.com/photo-1583417319070-4a69db38a482?w=600&q=80&fit=crop')"></div>
+          <div class="rt-stop-content">
+            <div class="rt-stop-name">Temple of Literature — Văn Miếu</div>
+            <div class="rt-stop-sub">Accessible side entrance · Lift to 2nd courtyard</div>
+            <div class="rt-stop-tags">
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-elevator"></i>Lift</span>
+              <span class="rt-stag rt-stag-ok"><i class="ti ti-accessible"></i>Audio guide</span>
+              <span class="rt-stag"><i class="ti ti-clock"></i>60 min</span>
+            </div>
+            <div class="rt-stop-linh-tip"><i class="ti ti-info-circle"></i>Use the side entrance on Quốc Tử Giám St — the main gate has 3 steps. Lift is in the east wing.</div>
+            <!-- Hospital nearby alert -->
+            <div class="rt-hospital-alert">
+              <i class="ti ti-medical-cross"></i>
+              <div>
+                <div class="rt-hosp-name">Bạch Mai Hospital</div>
+                <div class="rt-hosp-dist">0.4 km · Open 24h · Emergency dept</div>
+              </div>
+              <button class="rt-hosp-btn" onclick="sendPrompt('Navigate me to Bạch Mai Hospital from Temple of Literature')">Route</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Walk segment 3 -->
+      <div class="rt-walk">
+        <div class="rt-stop-left">
+          <div class="rt-line rt-line-walk"></div>
+        </div>
+        <div class="rt-walk-pill">
+          <i class="ti ti-wheelchair"></i>
+          <span>10 min back to start · Flat route via Tràng Thi</span>
+        </div>
+      </div>
+
+      <!-- End -->
+      <div class="rt-stop">
+        <div class="rt-stop-left">
+          <div class="rt-dot rt-dot-end"></div>
+        </div>
+        <div class="rt-stop-card">
+          <div class="rt-stop-time">9:30 AM · End</div>
+          <div class="rt-stop-content">
+            <div class="rt-stop-name">Back at Hoàn Kiếm — taxi pickup point</div>
+            <div class="rt-stop-sub">Accessible taxi rank · Covered waiting area</div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /rt-timeline -->
+
+    <!-- Emergency bar -->
+    <div class="rt-emergency">
+      <i class="ti ti-shield-heart"></i>
+      <div>
+        <div class="rt-em-title">Emergency phrases ready</div>
+        <div class="rt-em-sub">Tap to show Vietnamese cards if you need help</div>
+      </div>
+      <button class="rt-em-btn" onclick="show('s-voice')"><i class="ti ti-chevron-right"></i></button>
+    </div>
+
+    <!-- CTA -->
+    <button class="btn-ink rt-start-btn" onclick="sendPrompt('Start navigation for Morning Cultural Loop in Hanoi')"><i class="ti ti-navigation"></i>Start navigation</button>
+    <button class="btn-out rt-alt-btn" onclick="show('s-voice')"><i class="ti ti-edit"></i>Adjust with Linh</button>
+    <div style="height:12px"></div>
+  </div><!-- /rt-body -->
+
+  <div class="nav">
+    <button class="nb" onclick="show('s-home')"><i class="ti ti-home"></i>Home</button>
+    <button class="nb" onclick="show('s-explore')"><i class="ti ti-map-2"></i>Explore</button>
+    <button class="nb on"><i class="ti ti-robot"></i>Linh</button>
+    <button class="nb" onclick="show('s-vision')"><i class="ti ti-eye"></i>Vision</button>
+    <button class="nb" onclick="show('s-needs')"><i class="ti ti-adjustments"></i>My needs</button>
+  </div>
+</div>
+<!-- ════ END ROUTE ════ -->
+
+</div><!-- /phone -->
+
+<script src="./app.js"></script>
+</body>
+</html>
